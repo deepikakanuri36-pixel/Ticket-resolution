@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Ticket Resolution System</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+text-align:center;
+margin:0;
+}
+
+.box{
+width:600px;
+margin:auto;
+margin-top:70px;
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2,h3{
+color:#333;
+}
+
+input,select,textarea{
+width:95%;
+padding:12px;
+margin:10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+textarea{
+height:110px;
+}
+
+button{
+padding:12px 20px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#4b5ed7;
+}
+
+.response{
+margin-top:20px;
+padding:20px;
+background:#f3f7ff;
+border-left:6px solid #667eea;
+font-size:16px;
+min-height:120px;
+text-align:left;
+white-space:pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Welcome Page -->
+
+<div class="box" id="welcome">
+<h2>🎫 AI Ticket Resolution System</h2>
+<button onclick="showSignup()">Start</button>
+</div>
+
+<!-- Sign Up -->
+
+<div class="box" id="signup" style="display:none">
+
+<h3>Create Account</h3>
+
+<input type="text" id="su_user" placeholder="Username">
+
+<input type="password" id="su_pass" placeholder="Password">
+
+<button onclick="signup()">Sign Up</button>
+
+</div>
+
+<!-- Login -->
+
+<div class="box" id="login" style="display:none">
+
+<h3>User Login</h3>
+
+<input type="text" id="login_user" placeholder="Username">
+
+<input type="password" id="login_pass" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<!-- Ticket Page -->
+
+<div class="box" id="ticket" style="display:none">
+
+<h3>Submit Support Ticket</h3>
+
+<select id="category">
+
+<option>Hardware</option>
+<option>Software</option>
+<option>Network</option>
+<option>Account</option>
+<option>Security</option>
+<option>Other</option>
+
+</select>
+
+<select id="priority">
+
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+
+</select>
+
+<textarea id="issue" placeholder="Describe your issue"></textarea>
+
+<button onclick="solve()">Submit Ticket</button>
+
+<div class="response" id="result"></div>
+
+</div>
+
+<script>
+
+let savedUser="";
+let savedPass="";
+
+function showSignup(){
+
+document.getElementById("welcome").style.display="none";
+document.getElementById("signup").style.display="block";
+
+}
+
+function signup(){
+
+savedUser=document.getElementById("su_user").value;
+savedPass=document.getElementById("su_pass").value;
+
+if(savedUser=="" || savedPass==""){
+
+alert("Enter username and password");
+return;
+
+}
+
+alert("Account Created Successfully");
+
+document.getElementById("signup").style.display="none";
+document.getElementById("login").style.display="block";
+
+}
+
+function login(){
+
+let u=document.getElementById("login_user").value;
+let p=document.getElementById("login_pass").value;
+
+if(u===savedUser && p===savedPass){
+
+document.getElementById("login").style.display="none";
+document.getElementById("ticket").style.display="block";
+
+}else{
+
+alert("Invalid Login");
+
+}
+
+}
+
+function solve(){
+
+let category=document.getElementById("category").value;
+let priority=document.getElementById("priority").value;
+
+let answer="";
+
+if(category=="Hardware"){
+
+if(priority=="High")
+answer="Critical Hardware Issue Detected.\n\nPossible Causes:\n• Power supply failure\n• Battery damage\n• Motherboard malfunction\n\nRecommended Steps:\n1. Check power cable connection.\n2. Remove and reconnect battery.\n3. Try booting with charger only.\n4. Check overheating components.\n5. Contact hardware technician if problem continues.";
+
+else if(priority=="Medium")
+answer="Moderate Hardware Issue.\n\nTroubleshooting Steps:\n1. Restart the computer.\n2. Check USB devices and cables.\n3. Run system hardware diagnostics.\n4. Update hardware drivers.";
+
+else
+answer="Minor Hardware Issue.\n\nSuggested Actions:\n1. Clean dust from vents.\n2. Check cable connections.\n3. Restart the device.";
+
+}
+
+else if(category=="Software"){
+
+if(priority=="High")
+answer="Critical Software Failure.\n\nPossible Causes:\n• Corrupted installation\n• Missing system files\n• Compatibility issues\n\nRecommended Steps:\n1. Restart system.\n2. Reinstall the software.\n3. Install latest updates.\n4. Run antivirus scan.\n5. Contact technical support.";
+
+else if(priority=="Medium")
+answer="Software Application Problem.\n\nTroubleshooting Steps:\n1. Restart the application.\n2. Update software.\n3. Clear temporary files.\n4. Check compatibility.";
+
+else
+answer="Minor Software Issue.\n\nSuggested Fix:\n1. Restart application.\n2. Clear cache.\n3. Reinstall program if needed.";
+
+}
+
+else if(category=="Network"){
+
+if(priority=="High")
+answer="Critical Network Problem.\n\nPossible Causes:\n• Router failure\n• ISP outage\n• Network configuration error\n\nRecommended Steps:\n1. Restart router and modem.\n2. Check ISP connection.\n3. Verify network cables.\n4. Reset network settings.\n5. Contact network administrator.";
+
+else if(priority=="Medium")
+answer="Network Connectivity Issue.\n\nTroubleshooting Steps:\n1. Reconnect WiFi.\n2. Restart router.\n3. Run network diagnostics.\n4. Update network drivers.";
+
+else
+answer="Minor Network Issue.\n\nSuggested Fix:\n1. Check WiFi signal.\n2. Reconnect network.\n3. Restart device.";
+
+}
+
+else if(category=="Account"){
+
+answer="Account Access Issue.\n\nPossible Solutions:\n1. Reset your password.\n2. Verify username and email.\n3. Clear browser cache.\n4. Ensure account is verified.\n5. Contact support if login fails.";
+
+}
+
+else if(category=="Security"){
+
+answer="Security Alert Detected.\n\nRecommended Actions:\n1. Run antivirus scan.\n2. Update security software.\n3. Change account passwords.\n4. Enable firewall protection.\n5. Monitor suspicious activities.";
+
+}
+
+else{
+
+answer="General Issue Reported.\n\nRecommended Steps:\n1. Restart the system.\n2. Check system updates.\n3. Verify configuration settings.\n4. Contact support team for assistance.";
+
+}
+
+document.getElementById("result").innerText=answer;
+
+}
+
+</script>
+
+</body>
